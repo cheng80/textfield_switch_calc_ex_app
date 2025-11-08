@@ -96,7 +96,14 @@ class _HomeV3State extends State<HomeV3> {
                       controller: resultField_ConList[i],
                       label: textFieldNameList[i],
                     ),
-                  
+                  SizedBox(height:20),
+                  ActionButton(
+                    btnText: "1Page이동",
+                    onCallBack: (){
+                      Navigator.pushNamed(context, '/1st');
+                    },
+                    btnStyle: _actionButtonStyle(Colors.cyan),
+                  ),
                 ],
               ),
             ),
@@ -342,5 +349,25 @@ class ActionButtonsRow extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class ActionButton extends StatelessWidget {
+  final String btnText;
+  final VoidCallback onCallBack;
+  final ButtonStyle btnStyle;
+
+
+  const ActionButton({super.key, required this.btnText, required this.onCallBack,  required this.btnStyle});
+
+  @override
+  Widget build(BuildContext context) {
+    return 
+      TextButton(
+        onPressed: onCallBack,
+        style: btnStyle,
+        child: Text(btnText, style: TextStyle(fontSize: 20, color: Colors.white)),
+      );
+      
   }
 }
